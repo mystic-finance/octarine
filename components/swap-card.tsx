@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react"
 import { ArrowDown, Loader2, Zap } from "./icons"
 import { ImageWithFallback } from "./image-with-fallback"
+import Link from "next/link"
 
 interface Token {
   symbol: string
@@ -156,16 +157,23 @@ export function SwapCard({ showSettings }: SwapCardProps) {
         )}
 
         {/* Swap Button */}
-        <button
-          disabled
-          className={`w-full py-3 rounded-xl font-semibold pointer-events-none ${
-            currentQuote && !isGettingQuote
-              ? "bg-gradient-to-r from-primary to-blue-600 text-white shadow-[0_0_20px_rgba(41,115,255,0.4)]"
-              : "bg-gray-200 text-gray-400"
-          }`}
-        >
-          {!fromAmount ? "Enter amount" : isGettingQuote ? "Getting quotes..." : currentQuote ? "Swap" : "Get quote"}
-        </button>
+        <Link href="/swap" className="block">
+          <button
+            className={`w-full py-3 rounded-xl font-semibold transition-all ${
+              currentQuote && !isGettingQuote
+                ? "bg-gradient-to-r from-primary to-blue-600 text-white shadow-[0_0_20px_rgba(41,115,255,0.4)] hover:from-blue-400 hover:to-blue-500 cursor-pointer"
+                : "bg-gray-200 text-gray-400 cursor-pointer hover:bg-gray-300"
+            }`}
+          >
+            {!fromAmount
+              ? "Start Trading"
+              : isGettingQuote
+                ? "Getting quotes..."
+                : currentQuote
+                  ? "Trade Now"
+                  : "Get quote"}
+          </button>
+        </Link>
       </div>
     </div>
   )
