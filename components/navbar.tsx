@@ -1,10 +1,7 @@
 "use client"
-
-import { useState } from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { WaitlistModal } from "@/components/waitlist-modal"
-import { Menu, X } from "lucide-react"
+import { usePathname } from "next/navigation"
 
 const OctarineLogoIcon = () => (
   <svg width="28" height="28" viewBox="-100 -100 200 200" xmlns="http://www.w3.org/2000/svg" className="brightness-0">
@@ -35,9 +32,13 @@ const OctarineLogoIcon = () => (
   </svg>
 )
 
+"use client"
+
+import { useState } from "react"
+import { WaitlistModal } from "@/components/waitlist-modal"
+
 export function Navbar() {
   const [isWaitlistOpen, setIsWaitlistOpen] = useState(false)
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 
   return (
     <>
@@ -51,59 +52,25 @@ export function Navbar() {
               <span className="text-xl font-bold text-black tracking-tight">Octarine</span>
             </Link>
 
-            <div className="hidden sm:flex items-center gap-8">
-              <a href="https://docs.octarine.finance/" target="_blank" rel="noopener noreferrer">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="rounded-lg text-gray-600 font-medium hover:bg-gray-100 hover:text-gray-900"
-                >
-                  Docs
-                </Button>
+            <div className="flex items-center gap-8">
+              <a
+                href="https://docs.octarine.finance/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-gray-600 hover:text-gray-900 transition-colors"
+              >
+                Docs
               </a>
               <Button
-                size="sm"
-                className="rounded-lg bg-gradient-to-r from-primary to-blue-600 text-white cursor-pointer shadow-[0_0_20px_rgba(41,115,255,0.4)] hover:from-blue-400 hover:to-blue-500 transition-all"
                 onClick={() => setIsWaitlistOpen(true)}
+                className="rounded-lg bg-gradient-to-r from-primary to-blue-600 text-white cursor-pointer shadow-[0_0_20px_rgba(41,115,255,0.4)] hover:from-blue-400 hover:to-blue-500 transition-all"
               >
                 Join Waitlist
               </Button>
             </div>
-
-            <button
-              className="sm:hidden p-2 text-gray-600 hover:text-gray-900"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              aria-label="Toggle menu"
-            >
-              {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
           </div>
         </div>
-
-        {isMobileMenuOpen && (
-          <div className="sm:hidden bg-white border-t border-gray-200 px-4 py-4 space-y-3">
-            <a
-              href="https://docs.octarine.finance/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block px-4 py-2 text-gray-600 font-medium hover:bg-gray-100 rounded-lg"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Docs
-            </a>
-            <button
-              className="w-full px-4 py-3 rounded-xl font-bold tracking-wide shadow-[0_0_20px_rgba(41,115,255,0.4)] bg-gradient-to-r from-primary to-blue-600 text-white cursor-pointer hover:from-blue-400 hover:to-blue-500 transition-all"
-              onClick={() => {
-                setIsWaitlistOpen(true)
-                setIsMobileMenuOpen(false)
-              }}
-            >
-              Join Waitlist
-            </button>
-          </div>
-        )}
       </nav>
-
       <WaitlistModal isOpen={isWaitlistOpen} onClose={() => setIsWaitlistOpen(false)} />
     </>
   )

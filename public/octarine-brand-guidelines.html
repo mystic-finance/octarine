@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Octarine Brand Guidelines</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.6; color: #1a1a1a; background: #fff; }
+    .container { max-width: 900px; margin: 0 auto; padding: 60px 40px; }
+    h1 { font-size: 48px; font-weight: 700; margin-bottom: 16px; background: linear-gradient(to right, #4AABFF, #6BBFFF, #B8DEFF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    h2 { font-size: 32px; font-weight: 600; margin-top: 48px; margin-bottom: 24px; color: #1a1a1a; border-bottom: 2px solid #e5e5e5; padding-bottom: 12px; }
+    h3 { font-size: 24px; font-weight: 600; margin-top: 32px; margin-bottom: 16px; color: #2563eb; }
+    h4 { font-size: 18px; font-weight: 600; margin-top: 24px; margin-bottom: 12px; color: #374151; }
+    p { margin-bottom: 16px; color: #4b5563; }
+    ul, ol { margin-left: 24px; margin-bottom: 16px; color: #4b5563; }
+    li { margin-bottom: 8px; }
+    .color-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin: 24px 0; }
+    .color-card { border: 1px solid #e5e5e5; border-radius: 8px; overflow: hidden; }
+    .color-swatch { height: 100px; }
+    .color-info { padding: 12px; background: #f9fafb; }
+    .color-name { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+    .color-hex { font-family: monospace; font-size: 12px; color: #6b7280; }
+    .asset-preview { background: #f9fafb; padding: 24px; border-radius: 8px; margin: 16px 0; text-align: center; }
+    .asset-preview img { max-width: 100%; height: auto; border-radius: 4px; }
+    code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-family: 'Monaco', monospace; font-size: 14px; color: #1f2937; }
+    pre { background: #1f2937; color: #e5e7eb; padding: 16px; border-radius: 8px; overflow-x: auto; margin: 16px 0; }
+    pre code { background: transparent; color: inherit; padding: 0; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+    th, td { padding: 12px; text-align: left; border-bottom: 1px solid #e5e5e5; }
+    th { background: #f9fafb; font-weight: 600; }
+    .header { background: linear-gradient(to right, #4AABFF, #6BBFFF, #B8DEFF); padding: 60px 40px; text-align: center; color: white; margin: -60px -40px 60px; }
+    .header h1 { color: white; -webkit-text-fill-color: white; }
+    .header p { color: rgba(255,255,255,0.9); font-size: 18px; }
+    @media print { body { background: white; } .container { padding: 20px; } }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>OCTARINE</h1>
+    <p>Brand Guidelines & Asset Library</p>
+  </div>
+  
+  <div class="container">
+    <section>
+      <h2>Brand Overview</h2>
+      <p>Octarine is a decentralized finance (DeFi) lending protocol focused on providing secure, efficient, and user-friendly financial services. Our brand embodies trust, innovation, and accessibility in the blockchain space.</p>
+      
+      <h3>Mission</h3>
+      <p>To democratize access to decentralized lending through innovative technology and transparent practices.</p>
+      
+      <h3>Brand Values</h3>
+      <ul>
+        <li><strong>Trust:</strong> Security and reliability in every transaction</li>
+        <li><strong>Innovation:</strong> Cutting-edge DeFi solutions</li>
+        <li><strong>Accessibility:</strong> User-friendly interfaces for all experience levels</li>
+        <li><strong>Transparency:</strong> Open and clear communication</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Color System</h2>
+      
+      <h3>Primary Brand Colors</h3>
+      <div class="color-grid">
+        <div class="color-card">
+          <div class="color-swatch" style="background: #4AABFF;"></div>
+          <div class="color-info">
+            <div class="color-name">Primary Blue</div>
+            <div class="color-hex">#4AABFF</div>
+          </div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: #6BBFFF;"></div>
+          <div class="color-info">
+            <div class="color-name">Mid Blue</div>
+            <div class="color-hex">#6BBFFF</div>
+          </div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: #B8DEFF;"></div>
+          <div class="color-info">
+            <div class="color-name">Light Blue</div>
+            <div class="color-hex">#B8DEFF</div>
+          </div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: linear-gradient(to right, #2973FF, #4A8BFF);"></div>
+          <div class="color-info">
+            <div class="color-name">Accent Gradient</div>
+            <div class="color-hex">#2973FF → #4A8BFF</div>
+          </div>
+        </div>
+      </div>
+
+      <h3>UI Colors</h3>
+      <div class="color-grid">
+        <div class="color-card">
+          <div class="color-swatch" style="background: #F8FAFC;"></div>
+          <div class="color-info">
+            <div class="color-name">Background</div>
+            <div class="color-hex">#F8FAFC</div>
+          </div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: #F1F5F9;"></div>
+          <div class="color-info">
+            <div class="color-name">Secondary</div>
+            <div class="color-hex">#F1F5F9</div>
+          </div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: #0F172A;"></div>
+          <div class="color-info">
+            <div class="color-name">Foreground</div>
+            <div class="color-hex">#0F172A</div>
+          </div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: #FFFFFF;"></div>
+          <div class="color-info">
+            <div class="color-name">Card</div>
+            <div class="color-hex">#FFFFFF</div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Gradient Usage</h3>
+      <p>Primary brand gradient for hero backgrounds:</p>
+      <pre><code>background: linear-gradient(to right, #4AABFF, #6BBFFF, #B8DEFF);</code></pre>
+      
+      <p>Button gradient:</p>
+      <pre><code>background: linear-gradient(to right, #2973FF, #4A8BFF);</code></pre>
+    </section>
+
+    <section>
+      <h2>Typography</h2>
+      
+      <h3>Font Family</h3>
+      <table>
+        <tr>
+          <th>Use Case</th>
+          <th>Font</th>
+          <th>Fallback</th>
+        </tr>
+        <tr>
+          <td>Primary (Headings & Body)</td>
+          <td>Geist Sans</td>
+          <td>-apple-system, sans-serif</td>
+        </tr>
+        <tr>
+          <td>Monospace (Code)</td>
+          <td>Geist Mono</td>
+          <td>Monaco, monospace</td>
+        </tr>
+      </table>
+
+      <h3>Type Scale</h3>
+      <table>
+        <tr>
+          <th>Element</th>
+          <th>Size</th>
+          <th>Weight</th>
+          <th>Line Height</th>
+        </tr>
+        <tr>
+          <td>Hero Heading</td>
+          <td>56px (3.5rem)</td>
+          <td>700</td>
+          <td>1.2</td>
+        </tr>
+        <tr>
+          <td>H1</td>
+          <td>48px (3rem)</td>
+          <td>700</td>
+          <td>1.2</td>
+        </tr>
+        <tr>
+          <td>H2</td>
+          <td>36px (2.25rem)</td>
+          <td>600</td>
+          <td>1.3</td>
+        </tr>
+        <tr>
+          <td>H3</td>
+          <td>24px (1.5rem)</td>
+          <td>600</td>
+          <td>1.4</td>
+        </tr>
+        <tr>
+          <td>Body Large</td>
+          <td>18px (1.125rem)</td>
+          <td>400</td>
+          <td>1.6</td>
+        </tr>
+        <tr>
+          <td>Body</td>
+          <td>16px (1rem)</td>
+          <td>400</td>
+          <td>1.5</td>
+        </tr>
+        <tr>
+          <td>Small</td>
+          <td>14px (0.875rem)</td>
+          <td>400</td>
+          <td>1.5</td>
+        </tr>
+      </table>
+    </section>
+
+    <section>
+      <h2>Logo Usage</h2>
+      
+      <h3>Logo Variations</h3>
+      <p>The Octarine logo consists of a circular icon with geometric patterns representing interconnected finance.</p>
+      
+      <h4>Available Formats:</h4>
+      <ul>
+        <li><strong>Horizontal Logo:</strong> Icon + Wordmark (primary use)</li>
+        <li><strong>Icon Only:</strong> For small spaces, favicons, social media avatars</li>
+        <li><strong>Stacked Logo:</strong> Icon above wordmark (mobile/vertical layouts)</li>
+      </ul>
+
+      <h4>Clear Space:</h4>
+      <p>Maintain minimum clear space of 24px around the logo on all sides.</p>
+
+      <h4>Minimum Sizes:</h4>
+      <ul>
+        <li>Horizontal logo: 120px width minimum</li>
+        <li>Icon only: 32px × 32px minimum</li>
+        <li>Stacked logo: 80px width minimum</li>
+      </ul>
+
+      <h4>Don'ts:</h4>
+      <ul>
+        <li>Don't rotate or skew the logo</li>
+        <li>Don't add effects (drop shadows, glows, gradients to logo itself)</li>
+        <li>Don't place on busy backgrounds without proper contrast</li>
+        <li>Don't change the logo colors or proportions</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>UI Components</h2>
+      
+      <h3>Buttons</h3>
+      
+      <h4>Primary Button</h4>
+      <pre><code>className="px-6 py-3 bg-gradient-to-r from-primary to-blue-600 
+text-white rounded-lg font-medium shadow-lg hover:from-blue-400 
+hover:to-blue-500 transition-all cursor-pointer"</code></pre>
+
+      <h4>Secondary Button</h4>
+      <pre><code>className="px-6 py-3 border-2 border-primary text-primary 
+rounded-lg font-medium hover:bg-primary hover:text-white 
+transition-all cursor-pointer"</code></pre>
+
+      <h4>Ghost Button</h4>
+      <pre><code>className="px-4 py-2 text-foreground hover:bg-secondary 
+rounded-md font-medium transition-colors"</code></pre>
+
+      <h3>Cards</h3>
+      <pre><code>className="bg-card rounded-xl p-6 shadow-sm border 
+border-gray-200 hover:shadow-md transition-shadow"</code></pre>
+
+      <h3>Input Fields</h3>
+      <pre><code>className="w-full px-4 py-3 border border-gray-300 rounded-lg
+focus:outline-none focus:ring-2 focus:ring-primary 
+focus:border-transparent bg-white"</code></pre>
+    </section>
+
+    <section>
+      <h2>Spacing System</h2>
+      <p>Based on 4px grid system using Tailwind spacing scale:</p>
+      
+      <table>
+        <tr>
+          <th>Token</th>
+          <th>Value</th>
+          <th>Usage</th>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>4px</td>
+          <td>Micro spacing, icon gaps</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>8px</td>
+          <td>Small spacing, compact layouts</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>16px</td>
+          <td>Base spacing, element padding</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td>24px</td>
+          <td>Medium spacing, card padding</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td>32px</td>
+          <td>Large spacing, section gaps</td>
+        </tr>
+        <tr>
+          <td>12</td>
+          <td>48px</td>
+          <td>Extra large, major sections</td>
+        </tr>
+        <tr>
+          <td>16</td>
+          <td>64px</td>
+          <td>Hero spacing, major divisions</td>
+        </tr>
+      </table>
+    </section>
+
+    <section>
+      <h2>Social Media Specifications</h2>
+      
+      <h3>Twitter/X</h3>
+      <ul>
+        <li><strong>Profile Image:</strong> 400 × 400px (displays as circle)</li>
+        <li><strong>Header Image:</strong> 1500 × 500px</li>
+        <li><strong>Post Images:</strong> 1200 × 675px (16:9 ratio)</li>
+      </ul>
+
+      <h3>Discord</h3>
+      <ul>
+        <li><strong>Server Icon:</strong> 512 × 512px</li>
+        <li><strong>Server Banner:</strong> 960 × 540px (16:9 ratio)</li>
+        <li><strong>Embed Thumbnails:</strong> 400 × 300px</li>
+      </ul>
+
+      <h3>LinkedIn</h3>
+      <ul>
+        <li><strong>Company Logo:</strong> 300 × 300px</li>
+        <li><strong>Cover Image:</strong> 1128 × 191px</li>
+        <li><strong>Shared Images:</strong> 1200 × 627px</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Brand Voice & Tone</h2>
+      
+      <h3>Voice Characteristics</h3>
+      <ul>
+        <li><strong>Professional yet approachable:</strong> Expert knowledge communicated clearly</li>
+        <li><strong>Trustworthy:</strong> Transparent and honest in all communications</li>
+        <li><strong>Innovative:</strong> Forward-thinking and solution-oriented</li>
+        <li><strong>Empowering:</strong> Helping users take control of their finances</li>
+      </ul>
+
+      <h3>Writing Guidelines</h3>
+      <ul>
+        <li>Use active voice</li>
+        <li>Keep sentences concise and clear</li>
+        <li>Avoid excessive jargon; explain technical terms when necessary</li>
+        <li>Use "we" for Octarine, "you" for users</li>
+        <li>Lead with benefits, not just features</li>
+      </ul>
+
+      <h3>Example Phrases</h3>
+      <table>
+        <tr>
+          <th>Do Say</th>
+          <th>Don't Say</th>
+        </tr>
+        <tr>
+          <td>"Secure your assets with Octarine"</td>
+          <td>"Octarine provides security features"</td>
+        </tr>
+        <tr>
+          <td>"Start trading in seconds"</td>
+          <td>"Our fast onboarding process"</td>
+        </tr>
+        <tr>
+          <td>"Transparent lending rates"</td>
+          <td>"Complex algorithmic rate calculations"</td>
+        </tr>
+      </table>
+    </section>
+
+    <section>
+      <h2>Accessibility Standards</h2>
+      
+      <h3>Color Contrast</h3>
+      <p>All text must meet WCAG AA standards (4.5:1 for normal text, 3:1 for large text)</p>
+      
+      <h3>Interactive Elements</h3>
+      <ul>
+        <li>Minimum touch target size: 44px × 44px</li>
+        <li>Clear focus states for keyboard navigation</li>
+        <li>Descriptive link text (avoid "click here")</li>
+      </ul>
+
+      <h3>Images</h3>
+      <ul>
+        <li>Always provide alt text for meaningful images</li>
+        <li>Use empty alt="" for decorative images</li>
+        <li>Include text alternatives for charts and graphs</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Asset Locations</h2>
+      
+      <h3>Website Assets</h3>
+      <ul>
+        <li><code>/public/octarine-logo.png</code> - Primary logo</li>
+        <li><code>/public/octarine-logo-main.png</code> - Main variant</li>
+        <li><code>/public/tbill-logo.png</code> - TBILL token logo</li>
+        <li><code>/public/brand-assets/</code> - Complete brand asset library</li>
+      </ul>
+
+      <h3>Documentation</h3>
+      <ul>
+        <li><code>BRAND_GUIDELINES.md</code> - Complete brand guidelines</li>
+        <li><code>ASSET_LIBRARY.md</code> - Asset inventory and references</li>
+        <li><code>OCTARINE_BRAND_COMPLETE.md</code> - Comprehensive 360° brand doc</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Contact & Support</h2>
+      <ul>
+        <li><strong>Website:</strong> https://octarine.finance</li>
+        <li><strong>Documentation:</strong> https://docs.octarine.finance</li>
+        <li><strong>Twitter/X:</strong> https://x.com/octarinefi</li>
+      </ul>
+      
+      <p style="margin-top: 48px; padding-top: 24px; border-top: 2px solid #e5e5e5; color: #6b7280; font-size: 14px;">
+        © 2025 Octarine. All rights reserved. This document is proprietary and confidential.
+      </p>
+    </section>
+  </div>
+</body>
+</html>

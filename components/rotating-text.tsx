@@ -19,7 +19,7 @@ export function RotatingText({ words, className = "" }: RotatingTextProps) {
       setTimeout(() => {
         setCurrentIndex((prev) => (prev + 1) % words.length)
         setTimeout(() => setIsAnimating(false), 50)
-      }, 400) // Wait for fade-out to complete
+      }, 400)
     }, 3000)
 
     return () => clearInterval(interval)
@@ -31,7 +31,7 @@ export function RotatingText({ words, className = "" }: RotatingTextProps) {
 
   return (
     <span
-      className={`${className} inline-block whitespace-nowrap transition-all duration-[400ms] ease-in-out bg-gradient-to-r from-blue-600 via-indigo-500 to-purple-600 bg-clip-text text-transparent ${
+      className={`${className} inline-block whitespace-nowrap transition-all duration-[400ms] ease-in-out text-white ${
         isAnimating ? "opacity-0 translate-y-2 blur-sm" : "opacity-100 translate-y-0 blur-0"
       }`}
     >
