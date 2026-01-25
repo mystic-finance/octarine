@@ -32,32 +32,46 @@ const OctarineLogoIcon = () => (
   </svg>
 )
 
+"use client"
+
+import { useState } from "react"
+import { WaitlistModal } from "@/components/waitlist-modal"
+
 export function Navbar() {
-  const pathname = usePathname()
+  const [isWaitlistOpen, setIsWaitlistOpen] = useState(false)
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-gray-200">
-      <div className="px-4 sm:px-6 lg:px-12">
-        <div className="max-w-7xl mx-auto flex h-16 items-center justify-between">
-          <Link href="/" className="flex items-center gap-1">
-            <div className="text-black">
-              <OctarineLogoIcon />
-            </div>
-            <span className="text-xl font-bold text-black tracking-tight">Octarine</span>
-          </Link>
+    <>
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-gray-200">
+        <div className="px-4 sm:px-6 lg:px-12">
+          <div className="max-w-7xl mx-auto flex h-16 items-center justify-between">
+            <Link href="/" className="flex items-center gap-1">
+              <div className="text-black">
+                <OctarineLogoIcon />
+              </div>
+              <span className="text-xl font-bold text-black tracking-tight">Octarine</span>
+            </Link>
 
-          <div className="flex items-center gap-8">
-            <a
-              href="https://docs.octarine.finance/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-gray-600 hover:text-gray-900 transition-colors"
-            >
-              Docs
-            </a>
+            <div className="flex items-center gap-8">
+              <a
+                href="https://docs.octarine.finance/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-gray-600 hover:text-gray-900 transition-colors"
+              >
+                Docs
+              </a>
+              <Button
+                onClick={() => setIsWaitlistOpen(true)}
+                className="rounded-lg bg-gradient-to-r from-primary to-blue-600 text-white cursor-pointer shadow-[0_0_20px_rgba(41,115,255,0.4)] hover:from-blue-400 hover:to-blue-500 transition-all"
+              >
+                Join Waitlist
+              </Button>
+            </div>
           </div>
         </div>
-      </div>
-    </nav>
+      </nav>
+      <WaitlistModal isOpen={isWaitlistOpen} onClose={() => setIsWaitlistOpen(false)} />
+    </>
   )
 }

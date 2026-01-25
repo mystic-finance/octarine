@@ -3,11 +3,13 @@
 import { useState } from "react"
 import { useEffect, useRef } from "react"
 import { Shield3DGlossy } from "@/components/icons"
+import { WaitlistModal } from "@/components/waitlist-modal"
 import Link from "next/link"
 
 export function LiquidationSection() {
   const sectionRef = useRef<HTMLElement>(null)
   const [isFullscreen, setIsFullscreen] = useState(false)
+  const [isWaitlistOpen, setIsWaitlistOpen] = useState(false)
 
   useEffect(() => {
     const handleScroll = () => {
@@ -48,9 +50,16 @@ export function LiquidationSection() {
               liquidity. Reach out to us to know more.
             </p>
 
+            <button
+              onClick={() => setIsWaitlistOpen(true)}
+              className="mt-6 sm:mt-8 px-5 py-3 sm:px-6 sm:py-4 rounded-xl font-bold tracking-wide shadow-[0_0_20px_rgba(41,115,255,0.4)] bg-gradient-to-r from-primary to-blue-600 text-white cursor-pointer hover:from-blue-400 hover:to-blue-500 transition-all text-sm sm:text-base"
+            >
+              Join Waitlist
+            </button>
           </div>
         </div>
       </div>
+      <WaitlistModal isOpen={isWaitlistOpen} onClose={() => setIsWaitlistOpen(false)} />
     </section>
   )
 }

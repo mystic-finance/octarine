@@ -1,11 +1,15 @@
 "use client"
 
+import { useState } from "react"
 import { SwapCard } from "@/components/swap-card"
 import { OctarineLogo } from "@/components/octarine-logo"
 import { RotatingText } from "@/components/rotating-text"
+import { WaitlistModal } from "@/components/waitlist-modal"
 import Link from "next/link"
 
 export function HeroSection() {
+  const [isWaitlistOpen, setIsWaitlistOpen] = useState(false)
+
   return (
     <section className="relative overflow-hidden min-h-screen flex flex-col bg-gradient-to-r from-[#4AABFF] via-[#6BBFFF] to-[#B8DEFF]">
       <div className="absolute inset-0">
@@ -41,7 +45,12 @@ export function HeroSection() {
                 liquidity from partner solvers and market makers.
               </p>
 
-
+              <button
+                onClick={() => setIsWaitlistOpen(true)}
+                className="px-6 py-3 rounded-xl font-semibold tracking-wide shadow-[0_0_20px_rgba(41,115,255,0.4)] bg-gradient-to-r from-primary to-blue-600 text-white cursor-pointer hover:from-blue-400 hover:to-blue-500 transition-all"
+              >
+                Join Waitlist
+              </button>
             </div>
 
             {/* Right: Demo Interface */}
@@ -51,6 +60,7 @@ export function HeroSection() {
           </div>
         </div>
       </div>
+      <WaitlistModal isOpen={isWaitlistOpen} onClose={() => setIsWaitlistOpen(false)} />
     </section>
   )
 }
